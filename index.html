@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adviento de Silvia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender and warm: a gift from one person to another
+   IDEA a printed cardboard advent calendar box with 24 little perforated doors
+   PICTURE the calendar itself: shuffled numbered doors that swing open to reveal a photo
+   COLOUR deep berry red box, paper-white doors, pine green for opened days, thin gold line
+   TYPE Fraunces for the numbers and title, Nunito for the messages
+   LAYOUT title over the full-width grid (6x4 laptop, 4x6 phone); a letter-card opens on top */
+:root{color-scheme:light dark;--bg:light-dark(#8e1b2b,#3b0b14);--box:light-dark(#a3223a,#55101e);--door:light-dark(#fbf8f4,#f1ebe4);--doorink:#5e1020;--pine:#1d5a46;--gold:#d9b46a;--ink:#fff7f2;--card:light-dark(#ffffff,#1c1416);--cardink:light-dark(#2a1a1d,#f4ecea)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 48px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(18px,3vw,28px)}
+h1{font:700 clamp(34px,6vw,52px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;font-size:17px;opacity:.88}
+.made{margin:4px 0 0;font:500 italic 18px/1.4 Fraunces,Georgia,serif;color:var(--gold)}
+.count{font:600 16px/1.3 Nunito,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;padding:10px 16px;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:999px}
+.box{background:var(--box);border-radius:22px;padding:clamp(12px,2vw,22px);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent),0 18px 40px -20px #0008;background-image:radial-gradient(circle at 20% 10%,#ffffff14 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#ffffff10 0 1.5px,transparent 2.5px);background-size:46px 46px,32px 32px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,14px)}
+.cell{position:relative;aspect-ratio:1/1;perspective:700px;border-radius:12px}
+.cell.big{grid-column:span 2;aspect-ratio:auto}
+.inside{position:absolute;inset:0;border-radius:12px;background:var(--pine);overflow:hidden;display:grid;place-items:center}
+.inside img{width:100%;height:100%;object-fit:cover}
+.inside .ph{width:46%;height:46%;opacity:.9}
+.door{position:absolute;inset:0;border:0;border-radius:12px;background:var(--door);color:var(--doorink);cursor:pointer;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),box-shadow .2s;display:grid;place-items:center;font:700 clamp(26px,4.4vw,46px)/1 Fraunces,Georgia,serif;box-shadow:0 2px 0 #0002,inset 0 0 0 2px #00000010;outline-offset:3px;backface-visibility:hidden;padding:0}
+.door::after{content:"";position:absolute;inset:6px;border:1.5px dashed #5e102033;border-radius:8px;pointer-events:none}
+.door:hover{box-shadow:0 4px 0 #0002,inset 0 0 0 2px var(--gold)}
+.door:focus-visible{outline:3px solid var(--gold)}
+.door .lock{position:absolute;right:9px;bottom:8px;width:14px;height:14px;opacity:.45}
+.door.today{background:#fff;box-shadow:0 0 0 3px var(--gold),0 6px 18px -6px #0008}
+.door.today .tag{position:absolute;top:8px;left:50%;transform:translateX(-50%);font:700 12px/1 Nunito,sans-serif;background:var(--pine);color:#fff;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.cell.open .door{transform:rotateY(-108deg);box-shadow:none}
+.cell.open .door .lock,.cell.open .door .tag{display:none}
+.cell.open .badge{position:absolute;left:8px;top:8px;font:700 14px/1 Fraunces,serif;background:#fffd;color:var(--doorink);border-radius:8px;padding:5px 7px;z-index:1;pointer-events:none}
+.start{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;min-height:64px;border:0;border-radius:12px;background:var(--gold);color:#4a0d18;cursor:pointer;font:600 15px/1.3 Nunito,sans-serif;padding:10px 16px;box-shadow:0 2px 0 #0002;text-align:left}
+.start b{display:block;font:700 clamp(20px,3vw,26px)/1.1 Fraunces,Georgia,serif}
+.start small{font-size:14px;opacity:.85}
+.start .st{width:34px;height:34px;flex:none}
+.start .st g{stroke:#4a0d18}
+.start:hover{background:#e6c47e}
+.start:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#fff;color:var(--doorink);font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px -10px #0007;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{margin:22px 0 0;font-size:14px;opacity:.75}
+.modal{position:fixed;inset:0;background:#1a0509cc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.letter{background:var(--card);color:var(--cardink);border-radius:18px;max-width:560px;width:100%;max-height:calc(100% - 8px);overflow:auto;box-shadow:0 30px 60px -20px #000a;animation:rise .45s cubic-bezier(.3,.7,.2,1)}
+@keyframes rise{from{transform:translateY(24px) scale(.97);opacity:0}}
+.letter figure{margin:0;background:var(--pine);aspect-ratio:4/3;display:grid;place-items:center;border-radius:18px 18px 0 0;overflow:hidden}
+.letter figure.hasimg{aspect-ratio:auto}
+.letter figure.hasimg img{display:block;width:100%;height:auto;max-height:64vh;object-fit:cover}
+.letter figure img{width:100%;height:100%;object-fit:cover}
+.letter figure .ph{width:30%;height:30%}
+.lbody{padding:22px clamp(18px,4vw,30px) 26px}
+.lday{font:700 32px/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;color:light-dark(var(--doorink),#f3b8c2)}
+.ltext{margin:0;font-size:17px;white-space:pre-line}
+.lsign{margin:16px 0 0;font:500 17px Fraunces,serif;opacity:.8}
+.lnav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 15px Nunito,sans-serif;cursor:pointer}
+.btn.main{background:var(--doorink);border-color:var(--doorink);color:#fff}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn[disabled]{opacity:.35;cursor:default}
+@media(max-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cell.big{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}.letter{animation:none}.start{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;min-height:64px;border:0;border-radius:12px;background:var(--gold);color:#4a0d18;cursor:pointer;font:600 15px/1.3 Nunito,sans-serif;padding:10px 16px;box-shadow:0 2px 0 #0002;text-align:left}
+.start b{display:block;font:700 clamp(20px,3vw,26px)/1.1 Fraunces,Georgia,serif}
+.start small{font-size:14px;opacity:.85}
+.start .st{width:34px;height:34px;flex:none}
+.start .st g{stroke:#4a0d18}
+.start:hover{background:#e6c47e}
+.start:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.shake{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Para Silvia</h1>
+      <p class="sub">Una casilla nueva cada día hasta Nochebuena.</p>
+      <p class="made">Hecho por mí de principio a fin, con mucho amor.</p>
+    </div>
+    <div class="count" id="count">Cargando…</div>
+  </header>
+  <div class="box"><div class="grid" id="grid"></div></div>
+  <p class="note" id="note"></p>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="lday">
+  <article class="letter" id="letter">
+    <figure id="lfig"></figure>
+    <div class="lbody">
+      <h2 class="lday" id="lday"></h2>
+      <p class="ltext" id="ltext"></p>
+      <p class="lsign" id="lsign"></p>
+      <div class="lnav">
+        <button class="btn" id="prev" type="button">← Anterior</button>
+        <button class="btn main" id="close" type="button">Cerrar</button>
+        <button class="btn" id="next" type="button">Siguiente →</button>
+      </div>
+    </div>
+  </article>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ====== CONTENIDO: una entrada por día. foto = ruta a la imagen (fotos/01.jpg) o "" ====== */
+const FIRMA = "Te quiero ❤️🐣";
+const DIAS = {
+  0:{foto:"fotos/00.jpg",texto:"Bienvenida a tu calendario, bolita. Durante 24 días vas a tener aquí una foto y unas palabras mías, hechas solo para ti. Quería que cada mañana de diciembre empezara con algo que te recordara lo mucho que te quiero.\n\nCada día, a las 8 de la mañana, se abrirá una casilla nueva. La primera se abre el 1 de diciembre a las 8. Y no intentes hacer trampas, que te pillo 😏"},
+  1:{foto:"fotos/01.jpg",texto:"Primera casilla, Silviña, y no podía empezar con otra foto. Es la primera que nos sacamos juntos, pocos minutos después de hacer oficial lo nuestro.\n\nNo es nuestra mejor foto, pero probablemente sea una de las más importantes. Desde ese día mi vida cambió muchísimo, y tú me has hecho sentir más querido que nunca.\n\nGracias por todo, mi vida. Que tengas un día precioso."},
+  2:{foto:"fotos/02.jpg",texto:"Mira esa sonrisa, bebocha. Esa es la que me tiene loco desde el primer día.\n\nDa igual cuántas escaleras haya que subir si las subo contigo. Feliz día 2, mi vida."},
+  3:{foto:"",texto:"Mensaje del día 3."},
+  4:{foto:"",texto:"Mensaje del día 4."},
+  5:{foto:"",texto:"Mensaje del día 5."},
+  6:{foto:"",texto:"Mensaje del día 6."},
+  7:{foto:"",texto:"Mensaje del día 7."},
+  8:{foto:"",texto:"Mensaje del día 8."},
+  9:{foto:"",texto:"Mensaje del día 9."},
+  10:{foto:"",texto:"Mensaje del día 10."},
+  11:{foto:"",texto:"Mensaje del día 11."},
+  12:{foto:"",texto:"Mensaje del día 12."},
+  13:{foto:"",texto:"Mensaje del día 13."},
+  14:{foto:"",texto:"Mensaje del día 14."},
+  15:{foto:"",texto:"Mensaje del día 15."},
+  16:{foto:"",texto:"Mensaje del día 16."},
+  17:{foto:"",texto:"Mensaje del día 17."},
+  18:{foto:"",texto:"Mensaje del día 18."},
+  19:{foto:"",texto:"Mensaje del día 19."},
+  20:{foto:"",texto:"Mensaje del día 20."},
+  21:{foto:"",texto:"Mensaje del día 21."},
+  22:{foto:"",texto:"Mensaje del día 22."},
+  23:{foto:"",texto:"Mensaje del día 23."},
+  24:{foto:"",texto:"Mensaje del día 24."}
+};
+const AÑO = 2026;
+const HORA = 8; /* las casillas se abren a las 8:00, hora de España */
+/* Puertas en orden del 1 al 24 */
+const ORDEN = Array.from({length:24},(_,i)=>i+1);
+
+const $ = id => document.getElementById(id);
+const SVGNS = "http://www.w3.org/2000/svg";
+const estrella = cls => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">${[0,60,120].map(a=>`<g transform="rotate(${a} 50 50)"><path d="M50 8v84"/><path d="M38 18l12 12 12-12M38 82l12-12 12 12"/></g>`).join("")}</g></svg>`;
+const candado = `<svg class="lock" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="9" width="14" height="10" rx="2" fill="currentColor"/><path d="M6 9V6a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+
+/* Fecha de hoy en España */
+function hoyMadrid(){
+  const p = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+  const g = t => +p.find(x=>x.type===t).value;
+  return {y:g("year"),m:g("month"),d:g("day"),h:g("hour"),mi:g("minute"),s:g("second")};
+}
+function diasAbiertos(){
+  if (location.hash === "#ensayo") return 24;
+  const t = hoyMadrid();
+  if (t.y > AÑO) return 24;
+  if (t.y < AÑO || t.m < 12) return 0;
+  return Math.max(Math.min(t.h >= HORA ? t.d : t.d - 1, 24), 0);
+}
+
+let abiertas = new Set();
+try { abiertas = new Set(JSON.parse(localStorage.getItem("adviento-abiertas")||"[]")); } catch(e) {}
+const guardar = () => { try { localStorage.setItem("adviento-abiertas", JSON.stringify([...abiertas])); } catch(e) {} };
+
+let disponible = diasAbiertos();
+let actual = 1;
+
+function pintar(){
+  disponible = diasAbiertos();
+  const grid = $("grid");
+  grid.innerHTML = `<button class="start" type="button" id="puerta-0">${estrella("st")}<span><b>Empieza aquí</b><small>Ábreme primero, bolita</small></span></button>` + ORDEN.map(n => {
+    const ok = n <= disponible, ab = ok && abiertas.has(n), hoy = n === disponible && !ab && location.hash !== "#ensayo";
+    return `<div class="cell${ab?" open":""}" data-n="${n}">
+      <div class="inside" data-in="${n}"></div>
+      ${ab?`<span class="badge">${n}</span>`:""}
+      <button class="door${hoy?" today":""}" type="button" id="puerta-${n}" aria-label="Día ${n}${ok?"":", todavía cerrado"}">
+        ${hoy?'<span class="tag">¡Hoy!</span>':""}${n}${ok?"":candado}
+      </button></div>`;
+  }).join("");
+  grid.querySelectorAll(".inside").forEach(el => rellenar(el, +el.dataset.in, true));
+  contador();
+}
+
+/* Segundos que faltan para las próximas 8:00 en España */
+function segHastaApertura(){
+  const t = hoyMadrid();
+  let r = HORA*3600 - (t.h*3600 + t.mi*60 + t.s);
+  if (r <= 0) r += 86400;
+  return r;
+}
+function contador(){
+  const el = $("count");
+  if (disponible >= 24) { el.textContent = "¡Todas abiertas! Feliz Navidad"; return; }
+  const t = hoyMadrid();
+  if (disponible === 0 && !(t.y === AÑO && ((t.m === 11 && t.d === 30) || (t.m === 12 && t.d === 1)))) { el.textContent = "Empieza el 1 de diciembre"; return; }
+  const r = segHastaApertura(), dos = x => String(x).padStart(2,"0");
+  el.textContent = `Casilla ${disponible + 1} en ${dos(Math.floor(r/3600))}:${dos(Math.floor(r%3600/60))}:${dos(r%60)}`;
+}
+
+function rellenar(el, n, mini){
+  el.textContent = ""; el.classList.remove("hasimg");
+  const f = DIAS[n] && DIAS[n].foto;
+  if (f && (!mini || abiertas.has(n))) {
+    const img = new Image(); img.alt = mini ? "" : `Foto del día ${n}`; img.src = f; img.loading = "lazy";
+    img.onerror = () => { el.classList.remove("hasimg"); el.innerHTML = estrella("ph"); };
+    if (!mini) el.classList.add("hasimg");
+    el.appendChild(img);
+  } else el.innerHTML = estrella("ph");
+}
+
+const ESPERA_1 = [
+  "Espera a mañana, bolita, no te apresures 😌",
+  "¡Esta es para mañana, Silviña! Paciencia",
+  "Mañana la abres, mi vida, prometido",
+  "Ni lo intentes, bebocha, que esta toca mañana 😏",
+  "Un día más y es tuya, bolita ✨",
+  "Duérmete, Silviña, que mañana hay sorpresa"
+];
+const ESPERA_HOY = [
+  "Esta se abre hoy a las 8, bolita. Un poquito más 😌",
+  "Paciencia, Silviña, que a las 8 es tuya",
+  "Todavía no son las 8, mi vida ☕",
+  "Vuelve a dormir, bebocha, que a las 8 la abres"
+];
+const ESPERA_POCO = [
+  "Todavía no, bolita 😉 Faltan {f} días",
+  "Qué impaciente eres, bebocha… aún quedan {f} días",
+  "Esta tiene que esperar {f} días más, mi vida",
+  "Sin trampas, Silviña 😌 Faltan {f} días",
+  "Cada cosa a su tiempo, bolita: {f} días",
+  "Ay, bebocha… que faltan {f} días"
+];
+const ESPERA_MUCHO = [
+  "¡Uy, Silviña, te has adelantado mucho! Faltan {f} días",
+  "Esta queda lejos todavía, mi vida… {f} días",
+  "Vas demasiado rápido, bebocha 😄 Quedan {f} días",
+  "Paciencia, bolita, que lo bueno se hace esperar ({f} días)",
+  "Aún no es su momento, mi vida: faltan {f} días",
+  "Silviña, ¿qué haces aquí tan pronto? Faltan {f} días"
+];
+let ultimoMsg = "";
+function antesDeLas8(){ const t = hoyMadrid(); return t.h < HORA; }
+function mensajeEspera(f){
+  const lista = f === 1 && antesDeLas8() ? ESPERA_HOY : f === 1 ? ESPERA_1 : f <= 6 ? ESPERA_POCO : ESPERA_MUCHO;
+  let m;
+  do { m = lista[Math.floor(Math.random()*lista.length)]; } while (m === ultimoMsg && lista.length > 1);
+  ultimoMsg = m;
+  return m.replace("{f}", f);
+}
+
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.h); toast.h = setTimeout(()=>t.classList.remove("on"), 2200);
+}
+
+function abrirCarta(n){
+  actual = n;
+  const d = DIAS[n] || {texto:""};
+  rellenar($("lfig"), n, false);
+  $("lday").textContent = n === 0 ? "Bienvenida, bolita" : `${n} de diciembre`;
+  $("ltext").textContent = d.texto;
+  $("lsign").textContent = FIRMA;
+  const abiertasOrden = [0, ...[...abiertas].filter(x=>x>=1 && x<=disponible).sort((a,b)=>a-b)];
+  const i = abiertasOrden.indexOf(n);
+  $("prev").disabled = i <= 0; $("next").disabled = i < 0 || i >= abiertasOrden.length-1;
+  $("prev").onclick = () => abrirCarta(abiertasOrden[i-1]);
+  $("next").onclick = () => abrirCarta(abiertasOrden[i+1]);
+  $("modal").classList.add("on");
+  $("close").focus();
+}
+function cerrar(){ $("modal").classList.remove("on"); const p = $("puerta-"+actual); if (p) p.focus(); }
+
+$("grid").addEventListener("click", e => {
+  if (e.target.closest(".start")) { abrirCarta(0); return; }
+  const cell = e.target.closest(".cell"); if (!cell) return;
+  const n = +cell.dataset.n;
+  if (n > disponible) {
+    cell.classList.remove("shake"); void cell.offsetWidth; cell.classList.add("shake");
+    const f = n - disponible;
+    toast(mensajeEspera(f));
+    return;
+  }
+  if (!abiertas.has(n)) {
+    abiertas.add(n); guardar();
+    rellenar(cell.querySelector(".inside"), n, true);
+    cell.classList.add("open");
+    const b = document.createElement("span"); b.className = "badge"; b.textContent = n; cell.appendChild(b);
+    const lento = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => abrirCarta(n), lento ? 650 : 0);
+  } else abrirCarta(n);
+});
+$("close").addEventListener("click", cerrar);
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") cerrar(); });
+document.addEventListener("keydown", e => {
+  if (!$("modal").classList.contains("on")) return;
+  if (e.key === "Escape") cerrar();
+  if (e.key === "ArrowLeft" && !$("prev").disabled) $("prev").click();
+  if (e.key === "ArrowRight" && !$("next").disabled) $("next").click();
+});
+window.addEventListener("hashchange", pintar);
+/* Si se queda abierta pasada la medianoche, se actualiza sola */
+setInterval(() => { if (diasAbiertos() !== disponible) pintar(); else contador(); }, 1000);
+
+$("note").textContent = location.hash === "#ensayo" ? "Modo ensayo: todas las casillas se pueden abrir." : "";
+pintar();
+}
+</script>
+</body>
+</html>
