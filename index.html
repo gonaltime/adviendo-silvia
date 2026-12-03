@@ -173,8 +173,10 @@ const DIAS = {
 const AÑO = 2026;
 const HORA = 8; /* las casillas se abren a las 8:00, hora de España */
 /* Excepciones: día -> hora de apertura (0 = medianoche) */
-const HORA_DIA = { 4: 0 };
-const horaDe = d => (d in HORA_DIA ? HORA_DIA[d] : HORA);
+const HORA_DIA = { 4: "4:40" };
+/* segundos desde medianoche a los que se abre el día d */
+const segDe = d => { const v = d in HORA_DIA ? String(HORA_DIA[d]) : String(HORA); const [h, m] = v.split(":"); return (+h)*3600 + (+(m || 0))*60; };
+const textoHora = d => (d in HORA_DIA ? String(HORA_DIA[d]) : String(HORA));
 /* Puertas en orden del 1 al 24 */
 const ORDEN = Array.from({length:24},(_,i)=>i+1);
 
@@ -194,7 +196,8 @@ function diasAbiertos(){
   const t = hoyMadrid();
   if (t.y > AÑO) return 24;
   if (t.y < AÑO || t.m < 12) return 0;
-  return Math.max(Math.min(t.h >= horaDe(t.d) ? t.d : t.d - 1, 24), 0);
+  const ahora = t.h*3600 + t.mi*60 + t.s;
+  return Math.max(Math.min(ahora >= segDe(t.d) ? t.d : t.d - 1, 24), 0);
 }
 
 let abiertas = new Set();
@@ -225,7 +228,7 @@ function segHastaApertura(){
   const t = hoyMadrid();
   const sig = disponible + 1;
   const ahora = t.h*3600 + t.mi*60 + t.s;
-  let r = horaDe(sig)*3600 - ahora;
+  let r = segDe(sig) - ahora;
   if (t.m === 12 && sig > t.d) r += 86400;
   if (r <= 0) r += 86400;
   return r;
@@ -262,10 +265,10 @@ function rellenar(el, n, mini){
 }
 
 const ESPERA_HOY = [
-  "Esta se abre hoy a las 8 bolita. Un poquito más 😌",
-  "Paciencia Silviña, que a las 8 es tuya",
-  "Todavía no son las 8 mi vida",
-  "Vuelve a dormir bebocha, que a las 8 la abres"
+  "Esta se abre hoy a las {h} bolita. Un poquito más 😌",
+  "Paciencia Silviña, que a las {h} es tuya",
+  "Todavía no son las {h} mi vida",
+  "Vuelve a dormir bebocha, que a las {h} la abres"
 ];
 const ESPERA_1 = [
   "Espera a mañana bolita, no te apresures 😌",
@@ -298,7 +301,7 @@ function mensajeEspera(f, n){
   let m;
   do { m = lista[Math.floor(Math.random()*lista.length)]; } while (m === ultimoMsg && lista.length > 1);
   ultimoMsg = m;
-  return m.replace("{f}", f);
+  return m.replace("{f}", f).replace("{h}", textoHora(n));
 }
 
 function toast(msg){
