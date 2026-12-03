@@ -172,6 +172,9 @@ const DIAS = {
 };
 const AÑO = 2026;
 const HORA = 8; /* las casillas se abren a las 8:00, hora de España */
+/* Excepciones: día -> hora de apertura (0 = medianoche) */
+const HORA_DIA = { 4: 0 };
+const horaDe = d => (d in HORA_DIA ? HORA_DIA[d] : HORA);
 /* Puertas en orden del 1 al 24 */
 const ORDEN = Array.from({length:24},(_,i)=>i+1);
 
@@ -191,7 +194,7 @@ function diasAbiertos(){
   const t = hoyMadrid();
   if (t.y > AÑO) return 24;
   if (t.y < AÑO || t.m < 12) return 0;
-  return Math.max(Math.min(t.h >= HORA ? t.d : t.d - 1, 24), 0);
+  return Math.max(Math.min(t.h >= horaDe(t.d) ? t.d : t.d - 1, 24), 0);
 }
 
 let abiertas = new Set();
@@ -220,7 +223,10 @@ function pintar(){
 /* Segundos que faltan para las próximas 8:00 en España */
 function segHastaApertura(){
   const t = hoyMadrid();
-  let r = HORA*3600 - (t.h*3600 + t.mi*60 + t.s);
+  const sig = disponible + 1;
+  const ahora = t.h*3600 + t.mi*60 + t.s;
+  let r = horaDe(sig)*3600 - ahora;
+  if (t.m === 12 && sig > t.d) r += 86400;
   if (r <= 0) r += 86400;
   return r;
 }
@@ -286,9 +292,9 @@ const ESPERA_MUCHO = [
   "Silviña, ¿qué haces aquí tan pronto? Faltan {f} días"
 ];
 let ultimoMsg = "";
-function antesDeLas8(){ const t = hoyMadrid(); return t.h < HORA; }
-function mensajeEspera(f){
-  const lista = f === 1 && antesDeLas8() ? ESPERA_HOY : f === 1 ? ESPERA_1 : f <= 6 ? ESPERA_POCO : ESPERA_MUCHO;
+function esDeHoy(n){ const t = hoyMadrid(); return t.m === 12 && n === t.d; }
+function mensajeEspera(f, n){
+  const lista = f === 1 && esDeHoy(n) ? ESPERA_HOY : f === 1 ? ESPERA_1 : f <= 6 ? ESPERA_POCO : ESPERA_MUCHO;
   let m;
   do { m = lista[Math.floor(Math.random()*lista.length)]; } while (m === ultimoMsg && lista.length > 1);
   ultimoMsg = m;
@@ -324,7 +330,7 @@ $("grid").addEventListener("click", e => {
   if (n > disponible) {
     cell.classList.remove("shake"); void cell.offsetWidth; cell.classList.add("shake");
     const f = n - disponible;
-    toast(mensajeEspera(f));
+    toast(mensajeEspera(f, n));
     return;
   }
   if (!abiertas.has(n)) {
