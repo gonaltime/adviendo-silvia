@@ -65,6 +65,8 @@ h1{font:700 clamp(34px,6vw,52px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02
 .ck{font:700 clamp(44px,11vw,64px)/1 Fraunces,Georgia,serif;letter-spacing:.06em}
 .ct{font:600 clamp(18px,4.6vw,22px)/1.3 Fraunces,Georgia,serif;max-width:22ch;text-wrap:balance}
 .cv{font:700 14px/1.3 Nunito,sans-serif;background:#4a0d18;color:#fff;border-radius:999px;padding:6px 14px}
+#lcupon .cupon{margin:4px 0 18px;background-image:radial-gradient(circle at 0 50%,var(--card) 0 16px,transparent 17px),radial-gradient(circle at 100% 50%,var(--card) 0 16px,transparent 17px)}
+#lcupon .ck{font-size:clamp(34px,9vw,46px)}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#fff;color:var(--doorink);font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px -10px #0007;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
@@ -127,6 +129,7 @@ h1{font:700 clamp(34px,6vw,52px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02
     <figure id="lfig"></figure>
     <div class="lbody">
       <h2 class="lday" id="lday"></h2>
+      <div id="lcupon"></div>
       <p class="ltext" id="ltext"></p>
       <p class="lsign" id="lsign"></p>
       <div class="lnav">
@@ -161,14 +164,14 @@ const DIAS = {
   14:{foto:"14.jpg",texto:"Buenos días bebocha.\n\nHay gente que necesita planes enormes para pasárselo bien. Nosotros no.\n\nNuestro plan favorito es tumbarnos juntos, darnos besitos y acariciarnos. Somos así de simples, y me encanta. No cambiaría una tarde así contigo por ningún plan del mundo.\n\nPorque al final lo que me hace feliz no es dónde estemos, sino estar contigo.\n\nFeliz lunes mi vida."},
   15:{tipo:"vale",vale:"Una cena en Soy Sushi, invito yo",valido:"(para cuando vuelvas de Madrid)",texto:"Buenos días bebocha. Empiezas la semana en Madrid y de exámenes, así que hoy te mando un poquito de ánimo desde aquí.\n\nEsta semana lo vas a hacer fenomenal, como siempre. Eres fuerte, constante y capaz de todo lo que te propongas, y yo voy a estar pendiente de ti aunque esté lejos.\n\nY para que tengas algo bonito esperándote a la vuelta: una cena en Soy Sushi, invito yo. Ya sabes que el que se va a pelear con los palillos voy a ser yo, pero me da igual mientras sea contigo.\n\nA por todas mi vida. Te echo de menos desde ya.\n\nPD: esto ya empieza a contar como regalo de Navidad 🎄"},
   16:{foto:"15.jpg",texto:"Me encanta esta foto porque se te ve tal cual eres: natural, sonriendo, sin pose.\n\nY es que estás preciosa con el pelo largo, con el pelo corto, arreglada o en pijama. Pero lo que más me gusta de ti no cambia con nada de eso: esa sonrisa que me sigue volviendo loco cada vez que la veo.\n\nFeliz miércoles Silviña."},
-  17:{foto:"",texto:"Mensaje del día 17."},
-  18:{foto:"",texto:"Mensaje del día 18."},
-  19:{foto:"",texto:"Mensaje del día 19."},
-  20:{foto:"",texto:"Mensaje del día 20."},
-  21:{foto:"",texto:"Mensaje del día 21."},
-  22:{foto:"",texto:"Mensaje del día 22."},
-  23:{foto:"",texto:"Mensaje del día 23."},
-  24:{foto:"",texto:"Mensaje del día 24."}
+  17:{foto:"17.jpg",texto:"Esta semana estás en Madrid, así que hoy tocaba esta foto.\n\n¿Te acuerdas de cuando me contabas tus intentos de entrar a colegios mayores y yo me ponía negro? Pues mírate ahora, allí, dándolo todo.\n\nSi hay algo que admiro de ti es tu fuerza. Cómo te sobrepones cuando las cosas se ponen difíciles, tu perseverancia y esa disciplina que tienes, que no he visto en nadie más.\n\nEstoy muy orgulloso de ti bolita. Ya queda menos para tenerte aquí."},
+  18:{foto:"18.jpg",texto:"A veces me pongo a pensar en la noche de Palexco, en que cuando me levanté ese día no tenía ni idea de quién eras. Y me sigue pareciendo increíble cómo alguien que hace un año era una completa desconocida ha acabado siendo la persona más importante de mi vida.\n\nSi esa noche me hubieran contado todo lo que iba a sentir por ti, no me lo habría creído. Pero qué bonito es pensar que, sin buscarlo, la vida me puso delante de ti cuando menos lo esperaba.\n\nEntre tanta gente, tuve la suerte de encontrarte a ti, Silviña."},
+  19:{tipo:"vale",vale:"Unos Manolitos para ti",valido:"(el próximo día que nos veamos)",texto:"Porque hay días que solo se arreglan con algo dulce, y después de esta semana te lo has ganado de sobra.\n\nEl próximo día que nos veamos, te llevo unos Manolitos bebocha. Ve haciendo hueco."},
+  20:{foto:"20.jpg",texto:"Me encanta esa versión de nosotros que nadie más ve. Cómo nos hablamos, nuestras tonterías, nuestras bromas que solo entendemos los dos y cómo, sin darnos cuenta, nos metemos en nuestro pequeño mundo y se nos olvida todo lo demás.\n\nMe encanta que haya partes de mí que solo tú entiendes, y partes de ti que solo yo tengo la suerte de conocer.\n\nY si hay algo que me encanta de estar contigo, es que todo deja de importar un rato. Porque mi sitio favorito, siempre, acaba siendo a tu lado bebocha."},
+  21:{tipo:"vale",foto:"21.jpg",vale:"Billetes de tren para ir juntos a Vigo",valido:"(el día que tú elijas)",texto:"Esta foto es de uno de nuestros viajes en tren: tú poniendo morritos y yo feliz de tenerte al lado.\n\nMe encanta viajar contigo, aunque sea un trayecto corto. Contigo hasta el tren se convierte en un plan bonito.\n\nAsí que aquí va el siguiente: billetes de tren para volver a Vigo juntos. Tú eliges el día y yo me encargo del resto."},
+  22:{foto:"22.jpg",texto:"Ya casi es Navidad, y con ella llega el frío de verdad.\n\nHay abrazos que se quedan contigo para siempre, y los tuyos son así.\n\nCuando estuve en tus brazos por primera vez me di cuenta de que había pasado frío toda mi vida.\n\nAsí que este invierno no necesito mantas ni calefacción. Solo te necesito a ti cerquita bebocha."},
+  23:{tipo:"vale",vale:"Una caja de Ferrero Rocher para ti",valido:"(para endulzar la víspera)",texto:"Mañana es Nochebuena, y hoy quería darte las gracias por algo que no te digo mucho.\n\nDesde que estoy contigo soy mejor. Me cuido, hago deporte, estudio, e incluso cambié de carrera. Todo porque contigo me apetece construir un futuro mejor, para los dos.\n\nTú me has hecho querer ser mejor cada día, y eso es lo más bonito que alguien me ha dado nunca.\n\nY como un gracias tan grande merece algo dulce: unos Ferrero Rocher para ti, mi vida."},
+  24:{foto:"24.jpg",texto:"Feliz Nochebuena mi vida.\n\nHoy se acaba el calendario, y quería cerrarlo con una carta un poco más larga, porque hay cosas que no caben en una casilla.\n\nHace poco más de un año eras una desconocida en Palexco, y hoy eres la persona con la que quiero compartirlo todo. Este año a tu lado ha sido el más bonito de mi vida: los viajes, las tardes tumbados, los besitos, los nervios antes de verte, tus cuidados, tus risas… Todo.\n\nGracias por quererme como me quieres, por cuidarme, por aguantarme y por hacerme querer ser mejor cada día.\n\nLo mejor de darte la mano es pensar que en 60 años seguirán siendo nuestras dos manos juntas.\n\nY a veces me imagino una escena: 24 de diciembre de 2045. Volvemos de cenar en casa de nuestros padres con nuestros hijos durmiendo. Todo ha salido bien.\n\nOjalá lleguemos a ese día igual que hoy, de la mano.\n\nFeliz Navidad Silviña. Este calendario lo he hecho yo de principio a fin, con mucho amor. Y este amor no ha hecho más que empezar."},
 };
 const AÑO = 2026;
 const HORA = 8; /* las casillas se abren a las 8:00, hora de España */
@@ -246,7 +249,7 @@ function contador(){
 function rellenar(el, n, mini){
   el.textContent = ""; el.classList.remove("hasimg"); el.classList.remove("isvale");
   const dv = DIAS[n];
-  if (dv && dv.tipo === "vale") {
+  if (dv && dv.tipo === "vale" && !dv.foto) {
     if (mini) { if (abiertas.has(n)) { const m = document.createElement("div"); m.className = "vmini"; m.textContent = "VALE"; el.appendChild(m); } else el.innerHTML = estrella("ph"); return; }
     el.classList.add("isvale");
     const c = document.createElement("div"); c.className = "cupon";
@@ -314,6 +317,14 @@ function abrirCarta(n){
   const d = DIAS[n] || {texto:""};
   rellenar($("lfig"), n, false);
   $("lday").textContent = n === 0 ? "Bienvenida, bolita" : `${n} de diciembre`;
+  const lc = $("lcupon"); lc.textContent = "";
+  if (d.tipo === "vale" && d.foto) {
+    const c = document.createElement("div"); c.className = "cupon cupon-mini";
+    const k = document.createElement("span"); k.className = "ck"; k.textContent = "VALE";
+    const tt = document.createElement("span"); tt.className = "ct"; tt.textContent = d.vale || "";
+    const v = document.createElement("span"); v.className = "cv"; v.textContent = d.valido || "";
+    c.append(k, tt, v); lc.appendChild(c);
+  }
   $("ltext").textContent = d.texto;
   $("lsign").textContent = FIRMA;
   const abiertasOrden = [0, ...[...abiertas].filter(x=>x>=1 && x<=disponible).sort((a,b)=>a-b)];
